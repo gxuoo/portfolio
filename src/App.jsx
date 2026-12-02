@@ -5,6 +5,7 @@ import FlipCard from './components/FlipCard'
 import Experience from './components/Experience'
 import Records from './components/Records'
 import SkillIcon from './components/SkillIcon'
+import ToTop from './components/ToTop'
 import StaticField from './components/StaticField'
 import ProgressRail from './components/ProgressRail'
 import HeroLinks from './components/HeroLinks'
@@ -298,7 +299,7 @@ export default function App() {
             <h2 id="contact-title">데이터까지 책임지는 프론트엔드 개발자를 찾고 있다면,<br />편하게 연락 주세요.</h2>
             <p className="closing__lede">Email 버튼을 누르면 메일 주소가 복사돼요.</p>
             <HeroLinks />
-            <div className="closing__foot"><span>© 2026 임규영</span><span>정성껏 디자인하고, 목적 있게 만들었습니다.</span><a href="#top">맨 위로 ↑</a></div>
+            <div className="closing__foot"><span>© 2026 임규영</span><span>정성껏 디자인하고, 목적 있게 만들었습니다.</span><ToTop /></div>
           </div>
         </section>
       </main>

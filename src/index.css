@@ -47,8 +47,16 @@ main .wrap { margin-left: max(var(--side-w), calc(50% - 600px)); margin-right: a
 .sidenav__bar::after { content: ""; display: block; height: 100%; background: var(--primary); transform: scaleX(var(--f)); transform-origin: left; }
 .is-active .sidenav__bar { max-width: 120px; margin: 2px 0 8px; }
 .sidenav__foot { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; font-size: 12px; line-height: 1.5; color: var(--muted); }
-.sidenav__foot a { color: var(--text); font-weight: 500; text-decoration: none; margin-bottom: 4px; }
-.sidenav__foot a:hover { color: var(--primary); }
+.sidenav__foot .totop { margin-bottom: 10px; }
+/* 맨 위로: 원형 아이콘 둘레의 링이 읽은 만큼(--p) 차 있다. hover 때 화살표가 위로 빠져나갔다 아래에서 다시 올라온다 */
+.totop { --ring: var(--p, 1); display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; color: var(--text); font-size: 13px; font-weight: 600; text-decoration: none; transition: color .25s; }
+.totop__ring { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(closest-side, var(--bg) calc(100% - 2px), transparent calc(100% - 1.5px)), conic-gradient(var(--primary) calc(var(--ring) * 360deg), var(--border) 0); transition: transform .3s var(--ease-out); }
+.totop__ring svg { width: 15px; height: 15px; }
+.totop:hover, .totop:focus-visible { color: var(--primary); }
+.totop:hover .totop__ring { transform: translateY(-2px); }
+.totop:hover .totop__ring svg { animation: totop-zip .7s var(--ease-out) infinite; }
+@keyframes totop-zip { 0% { transform: translateY(0); } 45% { transform: translateY(-22px); opacity: 1; } 46% { transform: translateY(22px); opacity: 0; } 55% { opacity: 1; } 100% { transform: translateY(0); } }
 .sidenav__now { display: none; }
 .sidenav__meter { display: none; }
 /* 첫 화면 전용 헤더(오른쪽 위)·푸터(오른쪽 아래). 왼쪽은 데이터가 흐르는 자리라 비워 둔다.
@@ -61,10 +69,12 @@ main .wrap { margin-left: max(var(--side-w), calc(50% - 600px)); margin-right: a
   .herohead ol a { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .3s; }
   .herohead ol a:hover { color: var(--text); }
   .herohead ol b { font-size: 11px; font-weight: 600; opacity: .7; }
-  /* 배포 사이트 오른쪽 아래의 Netlify 배지(높이 약 64px)와 겹치지 않게 아래 여백을 넉넉히 둔다 */
-  .herofoot { bottom: 0; flex-direction: column; align-items: flex-end; gap: 6px; padding-bottom: 96px; text-align: right; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  /* 배포 사이트 오른쪽 아래의 Netlify 배지(약 202×64px) 왼쪽에, 배지와 같은 높이로 한 줄로 둔다 */
+  .herofoot { bottom: 0; flex-direction: row; align-items: center; gap: 0; padding: 0 226px 23px 0; white-space: nowrap; text-align: right; font-size: 12px; line-height: 1.5; color: var(--muted); }
   .herohead.is-gone, .herofoot.is-gone { opacity: 0; visibility: hidden; transition: transform .5s cubic-bezier(.5, 0, .75, 0), opacity .4s ease, visibility 0s linear .5s; }
   .herohead.is-gone { transform: translateY(-110%); }
+  .herofoot br { display: none; }
+  .herofoot span + span::before { content: "·"; margin: 0 10px; }
   .herofoot.is-gone { transform: translateY(110%); }
   /* 사이드 메뉴: 첫 화면에선 숨었다가, 헤더·푸터가 빠진 뒤 로고·메뉴·푸터가 동시에 왼쪽에서 나온다 */
   .sidenav { transition: opacity .55s ease .35s, transform .7s var(--ease-out) .35s, visibility 0s linear 0s; }
@@ -110,7 +120,8 @@ button.link { min-width: 120px; }
 /* 모든 섹션이 첫 화면과 같은 한 화면 높이를 차지하고, 내용은 그 안 가운데에 놓인다.
    그래서 배경색이 바뀌는 경계가 화면 중간에 걸려 들어오지 않는다. 내용이 더 길면 그만큼 늘어난다 */
 section.block { display: flex; align-items: center; min-height: max(640px, 100svh); padding: 96px 0; }
-section.block > .wrap { width: 100%; }
+/* 가로 flex 안에서 남은 폭을 채운다. width:100%는 왼쪽 여백(메뉴 폭)만큼 화면 밖으로 넘쳤다 */
+section.block > .wrap { flex: 1 1 auto; min-width: 0; }
 .alt { background: var(--surface); }
 .head { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: baseline; margin-bottom: 48px; }
 .num { font-size: 13px; font-weight: 700; color: var(--primary); }
@@ -274,8 +285,8 @@ section.block.closing { display: block; min-height: 0; padding: 120px 0 0; }
 .closing__lede { margin-top: 16px; color: var(--muted); font-size: 15px; }
 .closing .links { margin-top: 28px; gap: 10px; }
 .closing__foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 120px; padding: 28px 0 96px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
-.closing__foot a { color: var(--muted); text-decoration: none; transition: color .25s; }
-.closing__foot a:hover { color: var(--primary); }
+.closing__foot { align-items: center; }
+.closing__foot .totop { align-self: auto; }
 /* 큰 화면은 왼쪽 메뉴 하단에 같은 문구가 있어 푸터 줄은 숨긴다 */
 @media (min-width: 1280px) { .closing__foot { display: none; } section.block.closing { padding-bottom: 120px; } }
 .badge { padding: 4px 8px; border-radius: var(--r-sm); background: var(--tint); color: var(--primary); font-size: 13px; font-weight: 700; }
@@ -378,7 +389,8 @@ section.block.closing { display: block; min-height: 0; padding: 120px 0 0; }
   .cert { padding: 20px; }
   section.block, .hero { padding: 64px 0; }
   section.block.closing { min-height: 0; padding: 80px 0 0; }
-  .closing__foot { flex-direction: column; gap: 6px; margin-top: 80px; }
+  .closing__foot { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 80px; }
+  .closing__foot .totop { order: -1; margin-bottom: 10px; }
   /* 연락 버튼 세 개는 한 줄에 같은 폭으로 */
   .links { flex-wrap: nowrap; gap: 8px; max-width: 420px; }
   .link { flex: 1 1 0; height: 40px; padding: 0 8px; font-size: 13px; }
@@ -410,7 +422,7 @@ section.block.closing { display: block; min-height: 0; padding: 120px 0 0; }
   .sidenav__foot { display: none; }
   .herohead { gap: 28px; padding: 28px 32px 0; }
   .herohead ol { gap: 18px; }
-  .herofoot { padding: 0 32px 96px; }
+  .herofoot { padding: 0 218px 23px 0; }
   /* 소개 문구가 파이프라인 노드와 겹치지 않도록 폭을 줄이고, 왼쪽을 더 눌러 준다 */
   .hero__copy { max-width: min(560px, 42vw); }
   .hero h1 { font-size: clamp(34px, 4vw, 64px); }
@@ -421,6 +433,7 @@ section.block.closing { display: block; min-height: 0; padding: 120px 0 0; }
   .way b { top: 20px; right: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .totop:hover .totop__ring svg { animation: none; }
   .flip.is-lit .face, .layer + .layer::after { animation: none; opacity: 1; transform: none; }
   .tilt { transition: none; }
   .link, .link:hover, .btn, .btn:hover, .way:hover, .profile:hover img { transform: none; }

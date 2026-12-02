@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import ToTop from './ToTop'
 // 사이트 내비게이션. 두 가지 모습을 오간다.
 // - 첫 화면(히어로): 왼쪽은 데이터가 흐르는 자리라 비워 두고, 브랜드·메뉴는 오른쪽 위 가로 헤더,
 //   푸터 문구는 오른쪽 아래에 둔다.
@@ -106,7 +107,7 @@ export default function ProgressRail({ items }) {
         <svg className="sidenav__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <div className="sidenav__foot">
-        <a href="#top">맨 위로 ↑</a>
+        <ToTop />
         <span>정성껏 디자인하고,<br />목적 있게 만들었습니다.</span>
         <span>© 2026 임규영</span>
       </div>
