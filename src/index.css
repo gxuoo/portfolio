@@ -61,7 +61,8 @@ main .wrap { margin-left: max(var(--side-w), calc(50% - 600px)); margin-right: a
   .herohead ol a { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .3s; }
   .herohead ol a:hover { color: var(--text); }
   .herohead ol b { font-size: 11px; font-weight: 600; opacity: .7; }
-  .herofoot { bottom: 0; flex-direction: column; align-items: flex-end; gap: 6px; padding-bottom: 32px; text-align: right; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  /* 배포 사이트 오른쪽 아래의 Netlify 배지(높이 약 64px)와 겹치지 않게 아래 여백을 넉넉히 둔다 */
+  .herofoot { bottom: 0; flex-direction: column; align-items: flex-end; gap: 6px; padding-bottom: 96px; text-align: right; font-size: 12px; line-height: 1.5; color: var(--muted); }
   .herohead.is-gone, .herofoot.is-gone { opacity: 0; visibility: hidden; transition: transform .5s cubic-bezier(.5, 0, .75, 0), opacity .4s ease, visibility 0s linear .5s; }
   .herohead.is-gone { transform: translateY(-110%); }
   .herofoot.is-gone { transform: translateY(110%); }
@@ -272,7 +273,7 @@ section.block.closing { display: block; min-height: 0; padding: 120px 0 0; }
 .closing h2 { margin-top: 20px; word-break: keep-all; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.4; letter-spacing: -.03em; }
 .closing__lede { margin-top: 16px; color: var(--muted); font-size: 15px; }
 .closing .links { margin-top: 28px; gap: 10px; }
-.closing__foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 120px; padding: 28px 0 32px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+.closing__foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 120px; padding: 28px 0 96px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
 .closing__foot a { color: var(--muted); text-decoration: none; transition: color .25s; }
 .closing__foot a:hover { color: var(--primary); }
 /* 큰 화면은 왼쪽 메뉴 하단에 같은 문구가 있어 푸터 줄은 숨긴다 */
@@ -409,7 +410,7 @@ section.block.closing { display: block; min-height: 0; padding: 120px 0 0; }
   .sidenav__foot { display: none; }
   .herohead { gap: 28px; padding: 28px 32px 0; }
   .herohead ol { gap: 18px; }
-  .herofoot { padding: 0 32px 28px; }
+  .herofoot { padding: 0 32px 96px; }
   /* 소개 문구가 파이프라인 노드와 겹치지 않도록 폭을 줄이고, 왼쪽을 더 눌러 준다 */
   .hero__copy { max-width: min(560px, 42vw); }
   .hero h1 { font-size: clamp(34px, 4vw, 64px); }
