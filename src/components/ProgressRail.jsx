@@ -107,7 +107,7 @@ export default function ProgressRail({ items }) {
         <svg className="sidenav__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <div className="sidenav__foot">
-        <ToTop />
+        <ToTop active={active} total={items.length} />
         <span>정성껏 디자인하고,<br />목적 있게 만들었습니다.</span>
         <span>© 2026 임규영</span>
       </div>
