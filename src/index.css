@@ -145,7 +145,9 @@ section.block > .wrap { flex: 1 1 auto; min-width: 0; }
 .profile:hover img { transform: scale(1.03); }
 .profile figcaption { margin-top: 20px; }
 .profile figcaption > b { display: block; font-size: 20px; letter-spacing: -.02em; }
-.profile figcaption > span { color: var(--primary); font-size: 14px; font-weight: 500; }
+.profile__role { display: grid; gap: 2px; margin: 2px 0 0; font-size: 14px; font-weight: 500; color: var(--primary); }
+.profile__role span + span { font-size: 13px; font-weight: 400; color: var(--muted); }
+.facts small { margin-left: 6px; font-size: 12px; color: var(--muted); }
 .facts { display: grid; gap: 8px; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; }
 .facts div { display: flex; gap: 12px; }
 .facts dt { flex: none; width: 28px; color: var(--muted); }

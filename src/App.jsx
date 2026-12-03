@@ -58,8 +58,9 @@ function About() {
       <figure className="profile">
         <div className="profile__photo"><img src={photo} alt="임규영 프로필 사진" width="413" height="530" loading="lazy" decoding="async" /></div>
         <figcaption>
-          <b>임규영</b><span>{about.role}</span>
-          <dl className="facts">{about.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <b>임규영</b>
+          <p className="profile__role">{about.role.map((r) => <span key={r}>{r}</span>)}</p>
+          <dl className="facts">{about.facts.map(([k, v, note]) => <div key={k}><dt>{k}</dt><dd>{v}{note && <small>{note}</small>}</dd></div>)}</dl>
         </figcaption>
       </figure>
       <div className="about__text">
