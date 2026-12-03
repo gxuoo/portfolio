@@ -35,7 +35,6 @@ export default function ToTop({ active = -1, total = 6, shown = true }) {
   return (
     <a className={`totop${shown ? '' : ' is-hidden'}`} href="#top" aria-label="맨 위로" inert={!shown}
       onClick={(e) => { e.preventDefault(); scrollToTop() }}>
-      <span className="totop__tip" aria-hidden="true">맨 위로</span>
       <svg className="totop__arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 14l5-5 5 5" /></svg>
       <span className="totop__lift" aria-hidden="true">
         {Array.from({ length: total + 1 }, (_, i) => (
