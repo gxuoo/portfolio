@@ -249,7 +249,6 @@ export default function App() {
               <p className="lede">{hero.lede}</p>
               <div className="actions">
                 <a className="btn btn--primary" href="#projects">프로젝트 보기</a>
-                <a className="btn" href="#contact">이력서 다운로드</a>
               </div>
               <HeroLinks />
             </div>
